@@ -3,6 +3,11 @@
 **Last Updated:** 2026-10-12
 **Companion to:** [Ecosystem Maturity Map](./ECOSYSTEM_MATURITY.md)
 
+> **Workspace update — 2026-12-14:** This roadmap's phase checkboxes and
+> priorities have not been reconciled with the latest repo heads. Consult the
+> [current workspace snapshot](./WORKSPACE_STATUS_BN.md) before treating an
+> unchecked item as current work or a listed priority as the latest sequence.
+
 This roadmap replaces feature wish-lists with **verifiable phases**. Each phase
 finishes with evidence (a passing test or workflow) that the next phase depends
 on. If a phase's gate is skipped or failed, the next phase does not start.

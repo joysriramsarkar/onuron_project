@@ -1,5 +1,6 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import nilang from "./src/nilang-language.mjs";
 
 export default defineConfig({
   site: "https://docs.onuron.org",
@@ -7,6 +8,9 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Onuron Docs",
+      expressiveCode: {
+        shiki: { langs: [nilang] },
+      },
       social: {
         github: "https://github.com/joysriramsarkar",
       },

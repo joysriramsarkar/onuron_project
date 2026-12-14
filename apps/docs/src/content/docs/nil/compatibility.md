@@ -8,41 +8,44 @@ description: ক্যানোনিক্যাল nilLang (Go), Rust runtime/
 
 | বাস্তবায়ন | অবস্থান | পরিপক্বতা |
 |---|---|---|
-| **nilLang (Go)** — canonical | `nilLang/` | Production: ৩টি engine (evaluator, VM, AOT/LLVM), পূর্ণ type checker, `tests/crossruntime/` conformance |
-| **Rust runtime** | `onuronOS/runtime/nillang/` | Prototype: parser + JSON bytecode + UI-oriented VM |
-| **alap-framework (Go)** | `alap-framework/` | Early-alpha: আলাদা lexer/parser/NABC VM, non-fatal type checker |
+| **nilLang (Go)** — canonical | `nilLang/` | ভাষা-চুক্তির কর্তৃপক্ষ; evaluator, VM, AOT/LLVM ও বড় conformance suite |
+| **Rust runtime** | `onuronOS/runtime/nillang/` | Native app DSL, JSON bytecode, event-driven UI VM; canonical language-এর subset |
+| **alap-framework (Go)** | `alap-framework/` | Early-alpha UI framework; canonical runner-এর সঙ্গে সীমিত dual-run suite |
 
 ---
 
 ## ১. কেন ক্যানোনিক্যাল Go?
 
-`nilLang` (Go) একমাত্র ভাষা-কনট্রাক্টের কর্তৃপক্ষ (`CORE_FREEZE.md`)। কম্পাইলার
-কখনো panic করে না, structured diagnostics দেয়, এবং cross-engine conformance
-suite (evaluator + bytecode VM, ২১টি প্রোগ্রাম) পাস করে।
+`nilLang` (Go) একমাত্র ভাষা-কনট্রাক্টের কর্তৃপক্ষ (`CORE_FREEZE.md`)। এর বড়
+conformance suite evaluator, bytecode VM ও যেখানে সমর্থিত AOT/MIR engine মিলিয়ে
+চালায়। ছোট cross-project contract আলাদা করে `shared-v1.json`-এ রাখা হয়েছে।
 
 ---
 
 ## ২. সাবসেট কি এবং কেন?
 
-`onuronOS/runtime/nillang` একটি **ইচ্ছাকৃত সাবসেট** — শুধু UI-অ্যাপ ডেফিনিশন
-চালানোর জন্য যথেষ্ট। এটি **drop-in replacement নয়**:
+`onuronOS/runtime/nillang` একটি **ইচ্ছাকৃত app-runtime subset** — এটি `.nilax`
+UI app, state ও event handler চালায়; সাধারণ standalone NilLang runner-এর
+**drop-in replacement নয়**:
 
-- ❌ general expression evaluation, control flow, function call নেই
-- ❌ standard library, error handling, traits/enums/modules নেই
-- ❌ multi-app support, real render pipeline নেই
-- ✅ parser + JSON bytecode serialization + basic VM
-- ✅ struct/app/state/scene handling
+- ✅ arithmetic, boolean, string ও ternary expression-এর shared smoke coverage
+- ✅ app handler-এর control flow, functions এবং bounded VM execution
+- ❌ canonical standard library, error model, traits/enums/modules-এর পূর্ণ সামঞ্জস্য নেই
+- ❌ full platform renderer/hardware চালায় না; rendering contract সফটওয়্যার/host boundary-তে
 
-সাবসেটটি canonical expected output-এর সাথে **feature-tagged** conformance run
-দিয়ে প্রমাণ করা হবে (রোডম্যাপ ফেজ B)।
+`shared-v1.json`-এর ৪টি expression Go NilLang, Rust runtime ও Alap canonical
+runner-এ একই expected string দেয়। Fixture-এর SHA-256 তিন runner-এ pinned:
+`d666fa8f42751fb933815bf0dd7e65ec2e570d0b6b9b9126194503a9d3d5252a`। এটি
+শুধু এই চারটি semantics প্রমাণ করে; পূর্ণ ভাষা-সমতা দাবি করে না।
 
 ---
 
 ## ৩. alap-framework-এর সম্পর্ক
 
-alap-framework বর্তমানে তার **নিজস্ব** compiler/VM রাখে, যা canonical এর সাথে
-সামঞ্জস্যপূর্ণ নয়। সিদ্ধান্ত: alap এর নিজস্ব কম্পাইলার/VM বাড়াবে না, বরং ধাপে
-ধাপে canonical nilLang ইন্টিগ্রেট করবে। বিস্তারিত: [alap আর্কিটেকচার](/alap/architecture/)।
+alap-framework-এর নিজস্ব UI compiler/VM আছে; core examples canonical runner-এ
+dual-run হয়, আর `shared-v1.json` একই চারটি value contract চালায়। অন্য syntax,
+UI behavior বা standard library-তে পূর্ণ parity প্রমাণিত নয়। বিস্তারিত:
+[alap আর্কিটেকচার](/alap/architecture/)।
 
 ---
 
@@ -60,10 +63,16 @@ alap-framework বর্তমানে তার **নিজস্ব** compile
 
 ---
 
-## ৫. বর্তমান সীমাবদ্ধতা (সৎভাবে)
+## ৫. Conformance gate ও সীমাবদ্ধতা
 
-- automated conformance suite কেবল দুটি **Go** engine তুলনা করে।
-- Rust সাবসেট ও alap-এর সাথে তুলনা **manual verification** — automated নয়।
+- Go canonical-এর বিস্তৃত suite চালান `go test ./tests/conformance` দিয়ে।
+- Alap shared suite: `go test ./tests -run '^TestSharedV1CanonicalConformance$'`।
+- OnuronOS Rust shared suite: `cargo test -p nillang --test shared_v1_conformance`।
+- shared fixture বদলালে তিন কপির hash ও তিন runner-এর expected output একসঙ্গে
+  update করতে হবে।
+- OnuronOS `.nilax` OS pipeline-এর root-privileged WSL gate `cargo test
+  --workspace`-এ চলে। Nilos Emulator আলাদা, এখনো MockVM-কেন্দ্রিক; সেটির
+  signed install/launch ফল বাস্তব NilLang execution বা OS parity-এর প্রমাণ নয়।
 - কিছু canonical ফিচার (`try`/`catch`, generic traits, full effect checking)
   অসম্পূর্ণ।
 

@@ -1,8 +1,14 @@
 # Ecosystem Maturity Map
 
-**Last Updated:** 2026-10-12
+**Last Updated:** 2026-10-12 (component matrix; see current workspace snapshot below)
 **Status:** Single source of truth for component maturity across the
 nilLang / Onuron ecosystem.
+
+> **Workspace update — 2026-12-14:** The component-by-component evidence below
+> has not yet been reconciled with December changes. For current repository
+> heads, known integration gaps, and the review boundary, see
+> [WORKSPACE_STATUS_BN.md](./WORKSPACE_STATUS_BN.md). This file remains the
+> maturity policy/reference; its historical dates are not current CI results.
 
 ---
 
@@ -196,11 +202,11 @@ is **not** evidence of maturity.
 
 - [Roadmap & release gates](./ROADMAP.md)
 - [Licensing policy](./LICENSING.md)
-- [nilLang](../nilLang/)
-- [nilLang Canonical Spec](../nilLang/docs/spec/LANGUAGE_SPEC_CANONICAL.md)
-- [Onuron OS Project](../onuronOS/)
-- [Onuron OS improvement plan](../onuronOS/docs/improvement-plan.md)
-- [Onuron OS reference board](../onuronOS/docs/reference-board.md)
-- [Alap Framework](../alap-framework/)
-- [Alap Relationship](../alap-framework/RELATIONSHIP.md)
-- [nilos-emulator](../nilos-emulator/)
+- [nilLang](../../nilLang/)
+- [nilLang Canonical Spec](../../nilLang/docs/spec/LANGUAGE_SPEC_CANONICAL.md)
+- [Onuron OS Project](../../onuronOS/)
+- [Onuron OS improvement plan](../../onuronOS/docs/improvement-plan.md)
+- [Onuron OS reference board](../../onuronOS/docs/reference-board.md)
+- [Alap Framework](../../alap-framework/)
+- [Alap Relationship](../../alap-framework/RELATIONSHIP.md)
+- [nilos-emulator](../../nilos-emulator/)
