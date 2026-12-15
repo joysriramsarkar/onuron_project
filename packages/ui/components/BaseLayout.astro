@@ -115,9 +115,12 @@ const {
       });
 
       // ── 5. GSAP scroll animations (fires after GSAP loads) ──
+      let gsapTries = 0;
       function initGSAP() {
         if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
-          setTimeout(initGSAP, 100);
+          // Give up after ~5s: polling forever keeps timers alive on pages
+          // where the CDN script never loads.
+          if (++gsapTries < 50) setTimeout(initGSAP, 100);
           return;
         }
         const { gsap, ScrollTrigger } = window as any;

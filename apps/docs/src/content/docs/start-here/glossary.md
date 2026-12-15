@@ -1,8 +1,6 @@
 ---
 title: শব্দকোষ (Glossary)
-description: অনুরণ ইকোসিস্টেমের পরিভাষা — ভাষা, OS, স্টোর ও এমুলেটর।
----
-
+description: অনুরণ ইকোসিস্টেমের পরিভাষা — ভাষা, OS, স্টোর, SoftBus ও এমুলেটর।
 ---
 
 ## ভাষা ও রানটাইম
@@ -19,9 +17,13 @@ description: অনুরণ ইকোসিস্টেমের পরিভ�
 
 **subset / prototype runtime** — canonical-এর আংশিক বাস্তবায়ন (যেমন Rust `runtime/nillang`)।
 
-**capability** — অ্যাপ যে অনুমতি চায় (যেমন `stdout`, `storage.read`)।
+**capability** — অ্যাপ যে অনুমতি চায় (যেমন `stdout`, `filesystem`)। `filesystem.read`-এর মতো সূক্ষ্ম রূপ **পরিকল্পিত**, এখনো নেই।
 
 **effect** — ফাংশনের পার্শ্ব-প্রভাব; effect checking আংশিক/পরিকল্পিত।
+
+**Alap** — অ্যাপ্লিকেশন ফ্রেমওয়ার্ক: UI, রাউটিং, স্টেট, ওয়েব সার্ভার, ডেটা ও SoftBus।
+
+**NilUI** — নেটিভ ডিক্লেয়ারেটিভ UI মডেল (onuronOS ও Alap-এর UI স্তর)।
 
 ---
 
@@ -44,6 +46,18 @@ description: অনুরণ ইকোসিস্টেমের পরিভ�
 **`nilshell`** — Wayland/DRM-KMS compositor **এবং** টেক্সট টার্মিনাল।
 
 **`nilkeyd`** — fscrypt key ব্যবস্থাপনা।
+
+**SoftBus / `nilbus`** — লোকাল-ফার্স্ট ডিস্ট্রিবিউটেড লেয়ার: mDNS ডিসকভারি, QUIC/TLS পিয়ার সংযোগ ও কন্ট্রোল সকেট।
+
+**`nilsim`** — onuronOS-এর ডেস্কটপ সিমুলেটর শেল (হেডলেস সেলফটেস্ট সহ)।
+
+---
+
+## অ্যাপ্লিকেশন
+
+**NilBazaar (নীলবাজার)** — ফার্স্ট-পার্টি ইকমার্স অ্যাপ: Go/Alap HTTP সার্ভার, NilLang ডোমেইন ও রিঅ্যাক্টিভ ওয়েব UI।
+
+**POS / Notes / Music** — NilLang ও Alap-এর রেফারেন্স অ্যাপ্লিকেশন।
 
 ---
 

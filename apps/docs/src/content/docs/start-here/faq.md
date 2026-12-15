@@ -51,8 +51,10 @@ platform ডেমো, চূড়ান্ত product নয়। Phase C-ত
 
 ## লাইসেন্স কোনটি?
 
-প্রকল্প-মালিকানাধীন সব: **AGPL-3.0**; `alap-framework` ও `nilos-emulator` **MIT**
-carve-out। দেখুন [লাইসেন্সিং](/reference/licensing/)।
+প্রকল্পিতভাবে সব প্রকল্প **AGPL-3.0** — `LICENSE` ফাইল ও README অনুযায়ী।
+`alap-framework` ও `nilos-emulator` আগে MIT-তে প্রকাশিত হয়েছিল; সেই পুরনো
+রিলিজগুলোর জন্য MIT প্রযোজ্য থাকে। বিস্তারিত ও অসঙ্গতির নোট:
+[লাইসেন্সিং](/reference/licensing/)।
 
 ---
 

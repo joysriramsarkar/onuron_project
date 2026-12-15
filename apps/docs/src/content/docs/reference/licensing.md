@@ -1,6 +1,6 @@
 ---
 title: লাইসেন্সিং নীতি
-description: ইকোসিস্টেম-ব্যাপী লাইসেন্স নিয়ম, AGPL-3.0-এর প্রকৃত অর্থ এবং MIT carve-out।
+description: ইকোসিস্টেম-ব্যাপী লাইসেন্স নিয়ম, AGPL-3.0-এর প্রকৃত অর্থ এবং ঐতিহাসিক MIT রিলিজ।
 ---
 
 > **নিয়ম:** প্রকল্প-মালিকানাধীন সব কম্পোনেন্ট **GNU Affero General Public License
@@ -17,8 +17,9 @@ description: ইকোসিস্টেম-ব্যাপী লাইসে�
 | `nilLang` | AGPL-3.0 | Canonical language implementation |
 | `onuronOS` | AGPL-3.0 | GPL-3.0 থেকে relicensed (GPLv3 → AGPLv3 অনুমোদিত) |
 | `onuron_project` | AGPL-3.0 | Store, docs, ecosystem meta |
-| `alap-framework` | MIT | §৩ — MIT carve-out |
-| `nilos-emulator` | MIT | §৩ — MIT carve-out |
+| `nilBazar` | AGPL-3.0 | প্রথম-পক্ষের ইকমার্স অ্যাপ |
+| `alap-framework` | AGPL-3.0 | `LICENSE` ও README AGPL-3.0 বলে; ঐতিহাসিক MIT রিলিজ প্রযোজ্য (§৩) |
+| `nilos-emulator` | AGPL-3.0 | `LICENSE` ও README AGPL-3.0 বলে; ঐতিহাসিক MIT রিলিজ প্রযোজ্য (§৩) |
 
 এই প্রকল্প থেকে প্রকাশিত স্টোর অ্যাপ ম্যানিফেস্টে (স্পষ্ট থার্ড-পার্টি না হলে)
 `"license": "AGPL-3.0"` থাকবে। **Terminal `onuronOS`-এর ভিতরে `nilshell`-এ থাকে;
@@ -38,16 +39,21 @@ description: ইকোসিস্টেম-ব্যাপী লাইসে�
 
 ---
 
-## ৩. MIT carve-out (`alap-framework`, `nilos-emulator`)
+## ৩. MIT carve-out — ঐতিহাসিক অবস্থা
 
-এই দুটি আগে **MIT**-তে প্রকাশিত। তাদের `LICENSE` MIT-ই থাকবে — কারণ:
+> **⚠️ অসঙ্গতি:** এই নথির উৎস (`docs/LICENSING.md`) দাবি করে `alap-framework` ও
+> `nilos-emulator`-এর `LICENSE` MIT থাকবে। কিন্তু ওয়ার্কস্পেসের বর্তমান
+> `LICENSE` ফাইল এবং দুটির `README` **AGPL-3.0** ঘোষণা করে (§১ টেবিল দেখুন)।
+> কোনটি চূড়ান্ত তা maintainer-এর সিদ্ধান্ত; ডকুমেন্টেশন বাস্তব ফাইলের সঙ্গে
+> মিলিয়ে রাখা হয়েছে। ভবিষ্যতে বদলালে এখানে আপডেট করুন।
 
-- ইতিমধ্যে provided একটি লাইসেন্স পরবর্তীতে অন্য `LICENSE` ফাইল যোগ করে
-  প্রত্যাহার করা যায় না। অতীতের MIT রিলিজ MIT-ই থাকে।
-- এই রিপোতে নতুন contribution MIT-ই থাকবে (maintainer ভবিষ্যতে পরিবর্তন না করলে)।
+এই দুটি আগে **MIT**-তে প্রকাশিত হয়েছিল। আইনগতভাবে:
 
-এই কম্পোনেন্ট ভবিষ্যতে canonical AGPL কোডবেসে মিলিত হলে *নতুন কোড* AGPL-3.0 হতে পারে,
-আর ঐতিহাসিক MIT কোড তার বিদ্যমান অনুমতি ধরে রাখবে।
+- যারা আগের MIT রিলিজ পেয়েছেন, তাদের জন্য সেই কোড MIT-ই থাকে; পরবর্তীতে ভিন্ন
+  `LICENSE` যোগ করে পুরনো অনুমতি প্রত্যাহার করা যায় না।
+- বর্তমান রিপোজিটরির নতুন কোড তাদের `LICENSE` ফাইলের অধীনে (এখন AGPL-3.0)।
+- এই কম্পোনেন্ট ভবিষ্যতে canonical AGPL কোডবেসে মিলিত হলে ঐতিহাসিক MIT কোড তার
+  বিদ্যমান অনুমতি ধরে রাখবে।
 
 ---
 

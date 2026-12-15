@@ -1,0 +1,125 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "বাংলা সার্চ",
+    description: "বাংলা বানান ও শব্দের রূপভেদ সহ ডকুমেন্টেশন খোঁজার কাস্টম সার্চ।",
+  }}
+>
+  <p>
+    হেডারের সার্চ (Pagefind) হুবহু শব্দ খোঁজে, কিন্তু বাংলার জন্য কোনো stemmer নেই।
+    এই পৃষ্ঠাটি বাংলা-aware ইনডেক্স ব্যবহার করে: zero-width অক্ষর, nukta-র
+    বিকল্প বানান, বাংলা/ইংরেজি সংখ্যা এবং সাধারণ suffix (<code>ের</code>,
+    <code>গুলো</code>, <code>টি</code> …) মিলিয়ে দেখে।
+  </p>
+
+  <div class="bn-search">
+    <label class="bn-search__label" for="bn-search-input">ডকুমেন্টেশনে খুঁজুন</label>
+    <input
+      id="bn-search-input"
+      class="bn-search__input"
+      type="search"
+      placeholder="যেমন: স্যান্ডবক্স, nilpkg, ক্যাপাবিলিটি, softbus"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <p id="bn-search-status" class="bn-search__status" role="status">শব্দ লিখলে ফলাফল এখানে দেখাবে।</p>
+    <div id="bn-search-results" class="bn-search__results"></div>
+  </div>
+</StarlightPage>
+
+<script>
+  import {
+    escapeHtml,
+    normalizeBn,
+    search,
+    snippet,
+  } from "../scripts/bengali-search.mjs";
+
+  const input = document.getElementById("bn-search-input");
+  const status = document.getElementById("bn-search-status");
+  const results = document.getElementById("bn-search-results");
+  const params = new URLSearchParams(window.location.search);
+
+  let index = null;
+  let loading = null;
+  let timer = null;
+
+  async function loadIndex() {
+    if (index) return index;
+    if (!loading) {
+      loading = fetch("/search-index.json")
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((entries) =>
+          entries.map((entry) => ({
+            ...entry,
+            nHeading: normalizeBn(entry.heading),
+            nText: normalizeBn(entry.text),
+          }))
+        )
+        .then((entries) => (index = entries));
+    }
+    return loading;
+  }
+
+  async function render(query) {
+    const q = query.trim();
+    results.innerHTML = "";
+    if (!q) {
+      status.textContent = "শব্দ লিখলে ফলাফল এখানে দেখাবে।";
+      return;
+    }
+    try {
+      status.textContent = "খোঁজা হচ্ছে…";
+      const idx = await loadIndex();
+      const hits = search(idx, q, 25);
+      status.textContent = hits.length
+        ? `${hits.length}টি ফলাফল`
+        : `"${q}"-এর জন্য কিছু পাওয়া যায়নি`;
+      const tokens = normalizeBn(q).split(" ").filter(Boolean);
+      results.innerHTML = hits
+        .map(
+          (hit) => `
+        <a class="bn-search__result" href="${escapeHtml(hit.url)}">
+          <span class="bn-search__page">${escapeHtml(hit.page)}${
+            hit.heading && hit.heading !== hit.page
+              ? " · " + escapeHtml(hit.heading)
+              : ""
+          }</span>
+          <span class="bn-search__snippet">${snippet(hit.text, tokens)}</span>
+        </a>`
+        )
+        .join("");
+    } catch (err) {
+      status.textContent = "ইনডেক্স লোড করা যায়নি: " + err.message;
+    }
+  }
+
+  function update() {
+    const url = new URL(window.location.href);
+    if (input.value) url.searchParams.set("q", input.value);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+    render(input.value);
+  }
+
+  if (input) {
+    input.value = params.get("q") ?? "";
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, 80);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && document.activeElement !== input) {
+        event.preventDefault();
+        input.focus();
+      }
+    });
+    if (input.value) render(input.value);
+  }
+</script>

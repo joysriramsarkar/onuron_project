@@ -16,18 +16,37 @@ nilLang নিরাপত্তা ও side-effect গ্যারান্ট�
 ```json
 {
   "name": "vision-app",
-  "capabilities": ["Camera", "GPU", "Network"]
+  "capabilities": ["camera", "gpu", "network"]
 }
 ```
 
-Capability সংস্থানসমূহ: `Filesystem`, `Network`, `Camera`, `GPS`, `Bluetooth`,
-`GPU`, `Database`, `Process`, `Crypto`, `AI`, `Sensors`, `Audio`।
+নাম case-insensitive; `-`, `_` ও স্পেস ম্যাচিংয়ের আগে বাদ যায়, তাই
+`Camera`, `camera` ও `CAM-ERA` সমান। `gps` একটি alias → `location`।
+
+### ভাষা যে capability-গুলো চেনে
+
+**Canonical (requirement table-এ ব্যবহৃত):**
+
+| শ্রেণি | নাম |
+|---|---|
+| ভাষা | `core`, `ui`, `async` |
+| I/O | `stdout`, `stderr`, `stdin` |
+| সিস্টেম | `clock`, `environment`, `filesystem`, `process`, `network`, `database`, `crypto`, `random` |
+| ডিভাইস | `clipboard`, `device`, `sensors`, `camera`, `location`, `notifications` |
+
+**স্বীকৃত কিন্তু বর্তমানে কোনো builtin-এর প্রয়োজন হয় না:** `gpu`, `audio`,
+`printer`, `scanner`, `bluetooth`, `ai`। এগুলো গ্রান্ট হিসেবে রেকর্ড হয়, কিন্তু
+এখন কোনো অপারেশন এদের দাবি করে না।
+
+> `filesystem.read`-এর মতো সূক্ষ্ম sub-capability **পরিকল্পিত**, বাস্তবায়িত নয়।
+> অনুরোধ করলে সেটি অজানা নাম হিসেবে প্রত্যাখ্যাত হবে — `filesystem` (সম্পূর্ণ
+> read+write) চান।
 
 ---
 
-## ২. Compile-time ভেরিফিকেশন ও runtime gate
+## ২. ভেরিফিকেশনের স্তর
 
-দুই স্তরের enforcement আছে:
+তিনটি বাস্তব স্তর আছে (একটি চতুর্থ, compile-time diagnostic, এখনো নেই):
 
 1. **Capability requirement table** (`compiler/capability/manifest.go`) — প্রতিটি
    builtin ও `std.*` অপারেশন কী দাবি করে তার স্পষ্ট তালিকা।
@@ -38,13 +57,15 @@ Capability সংস্থানসমূহ: `Filesystem`, `Network`, `Camera`,
    জানিয়ে একটি typed `*DeniedError` ফেরায়। evaluator পথে একটি রক্ষণশীল
    (conservative) refusal scan-ও আছে (`nil run`)।
 
-ডিক্লেয়ারে capability না থাকলে কম্পাইলেশন থামে:
+প্রত্যাশিত কিন্তু **অনুপস্থিত**:
+
+- `requires` clause ও `error[E0201]: CapabilityViolation` compile-time ডায়াগনস্টিক
+  গ্রামার/টাইপ চেকারে নেই। ম্যানিফেস্টে capability না থাকলে কম্পাইলেশন থামে না;
+  প্রথম gated কলে runtime-এ প্রত্যাখ্যান হয়।
 
 ```text
-error[E0201]: CapabilityViolation
-  --> src/camera.nil:12:5
-   = operation `camera.capture` requires capability `Camera`,
-     but the project declares: ["Network", "GPU"]
+# বাস্তবে যা ঘটে (compile-time নয়):
+*DeniedError{ operation: "camera.capture", required: ["camera"], held: [] }
 ```
 
 ---
@@ -97,7 +118,8 @@ pure fn add(a: Int, b: Int) -> Int {
   instrumentation এবং VM runtime gate **বাস্তবায়িত**।
 - পূর্ণ effect checking (সব পথে effect signature inference/enforcement) এখনো
   **planned**। `pure` context-এর enforcement আংশিক (VM `checkBuiltinCall`)।
-- দুইটি capability ভকাবুলারি রয়েছে: `compiler/capability` (lowercase inline) ও
+- দুটি capability ভকাবুলারি রয়েছে: `compiler/capability` (lowercase inline) ও
   `pkg/capability` (PascalCase); nilLang build উভয়ই গ্রহণ করে।
+- indirect call গেটেড নয়: `let f = writeFile; f("a", "b")` compile-time-এ চেনা যায় না।
 
 রেফারেন্স: `nilLang/docs/spec/CAPABILITIES.md` ও `EFFECTS.md`।

@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "node scripts/build-search-index.mjs && astro dev",
+    "build": "node scripts/build-search-index.mjs && astro build",
+    "preview": "astro preview",
+    "test:search": "node --test scripts/bengali-search.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.30.3",

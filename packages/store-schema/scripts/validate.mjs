@@ -76,6 +76,10 @@ function loadContract() {
     const abi = JSON.parse(fs.readFileSync(path.join(CONTRACT_DIR, "abi/runtime-abi.json"), "utf8"));
     const canonical = new Map();
     for (const entry of vocabulary.capabilities ?? []) canonical.set(entry.name, entry);
+    // The language also recognises capabilities that no builtin requires yet
+    // (printer, gpu, audio, ...). They are listed separately so a grant is
+    // valid, but they are still names the vocabulary defines.
+    for (const entry of vocabulary.recognised_unlisted ?? []) canonical.set(entry.name, entry);
     const aliases = new Map();
     for (const entry of vocabulary.aliases ?? []) aliases.set(entry.alias, entry.canonical);
     const targets = new Map();
@@ -413,20 +417,24 @@ async function verifyPackage(app, m) {
     buf = fs.readFileSync(localAbs);
   } else {
     let res;
+    const ctrl = new AbortController();
+    // The timeout must cover the body, not just the headers: fetch resolves
+    // as soon as the response headers arrive, and a stalled body would hang
+    // the release gate forever.
+    const timer = setTimeout(() => ctrl.abort(), DOWNLOAD_TIMEOUT_MS);
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), DOWNLOAD_TIMEOUT_MS);
       res = await fetch(m.package.url, { signal: ctrl.signal, redirect: "follow" });
-      clearTimeout(timer);
+      if (!res.ok) {
+        err(app, `package URL returned HTTP ${res.status} (${m.package.url})`);
+        return;
+      }
+      buf = Buffer.from(await res.arrayBuffer());
     } catch (e) {
       err(app, `package URL unreachable (${m.package.url}): ${e.message} — a published remote package must be downloadable`);
       return;
+    } finally {
+      clearTimeout(timer);
     }
-    if (!res.ok) {
-      err(app, `package URL returned HTTP ${res.status} (${m.package.url})`);
-      return;
-    }
-    buf = Buffer.from(await res.arrayBuffer());
   }
 
   verifiedCount++;

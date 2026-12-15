@@ -1,0 +1,251 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Onuron Docs theme
+   Bengali-first typography plus a small design system used by the landing
+   page and reference pages. Starlight exposes its palette as CSS variables;
+   override those first, then style content.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --sl-font:
+    "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-font-mono:
+    "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --onuron-radius: 0.9rem;
+  --onuron-border: color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent);
+  --onuron-glow: color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+
+  /* Dark theme is Starlight's default. */
+  --sl-color-accent-low: #312e81;
+  --sl-color-accent: #818cf8;
+  --sl-color-accent-high: #e0e7ff;
+  --sl-color-text-accent: #a5b4fc;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e0e7ff;
+  --sl-color-accent: #4f46e5;
+  --sl-color-accent-high: #1e1b4b;
+  --sl-color-text-accent: #4338ca;
+  --onuron-glow: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+}
+
+/* ── Splash hero ─────────────────────────────────────────────────────────── */
+
+.hero {
+  padding-block: clamp(2rem, 6vw, 4.5rem) 1.5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  background: linear-gradient(
+    120deg,
+    var(--sl-color-white),
+    var(--sl-color-accent-high) 55%,
+    var(--sl-color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .hero h1 {
+  background: linear-gradient(
+    120deg,
+    var(--sl-color-black),
+    var(--sl-color-accent-high) 55%,
+    var(--sl-color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero .tagline {
+  max-width: 62ch;
+  margin-inline: auto;
+  color: var(--sl-color-gray-2);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.hero .actions {
+  gap: 0.75rem;
+}
+
+.hero .actions a {
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+}
+
+/* ── Project cards used from Markdown ────────────────────────────────────── */
+
+.onuron-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-block: 1.75rem;
+}
+
+.onuron-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--onuron-border);
+  border-radius: var(--onuron-radius);
+  background:
+    radial-gradient(120% 120% at 0% 0%, var(--onuron-glow), transparent 55%),
+    var(--sl-color-bg-nav);
+  text-decoration: none;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.onuron-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 8px 24px -12px var(--sl-color-accent);
+}
+
+.onuron-card strong {
+  color: var(--sl-color-white);
+  font-size: 1.05rem;
+}
+
+:root[data-theme="light"] .onuron-card strong {
+  color: var(--sl-color-black);
+}
+
+.onuron-card span {
+  color: var(--sl-color-gray-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.onuron-card__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* ── Content polish ─────────────────────────────────────────────────────── */
+
+.sl-markdown-content h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--onuron-border);
+}
+
+.sl-markdown-content table {
+  border: 1px solid var(--onuron-border);
+  border-radius: var(--onuron-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.sl-markdown-content th {
+  background: color-mix(in srgb, var(--sl-color-accent-low) 45%, var(--sl-color-bg));
+}
+
+.sl-markdown-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--sl-color-gray-6) 40%, transparent);
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--sl-color-accent);
+  border-radius: 0 var(--onuron-radius) var(--onuron-radius) 0;
+  background: color-mix(in srgb, var(--sl-color-accent-low) 25%, transparent);
+  padding: 0.75rem 1rem;
+}
+
+.expressive-code {
+  margin-block: 1.1rem;
+}
+
+.starlight-aside {
+  border-radius: var(--onuron-radius);
+}
+
+/* Keep long Bengali headings from colliding with the TOC column. */
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  line-height: 1.35;
+}
+
+/* ── Bengali search page ────────────────────────────────────────────────── */
+
+.bn-search {
+  margin-block: 1.5rem;
+}
+
+.bn-search__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.bn-search__input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--onuron-border);
+  border-radius: var(--onuron-radius);
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.bn-search__input:focus {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 1px;
+}
+
+.bn-search__status {
+  margin: 0.6rem 0;
+  color: var(--sl-color-gray-3);
+  font-size: 0.9rem;
+}
+
+.bn-search__results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bn-search__result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--onuron-border);
+  border-radius: var(--onuron-radius);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.bn-search__result:hover {
+  border-color: var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent-low) 22%, transparent);
+}
+
+.bn-search__page {
+  color: var(--sl-color-text-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bn-search__snippet {
+  color: var(--sl-color-gray-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.bn-search mark {
+  padding: 0 0.1rem;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+  color: inherit;
+}

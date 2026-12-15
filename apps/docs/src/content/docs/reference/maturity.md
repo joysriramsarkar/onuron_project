@@ -37,6 +37,7 @@ description: প্রতিটি কম্পোনেন্টের সৎ �
 | **onuronOS** | Functional Prototype | Rust/Go/C | QEMU (x86_64 + aarch64) |
 | **runtime/nillang** | Functional Prototype (subset) | Rust | QEMU |
 | **alap-framework** | Experimental (early-alpha) | Go | Host-only |
+| **NilBazaar** | Functional Prototype (reference app) | Go + NilLang | Host-only |
 | **nilos-emulator** | Functional Prototype | Go | Host-only |
 | **onuron_project** | Functional Prototype | TypeScript | N/A |
 | **Terminal (in `nilshell`)** | Functional Prototype | Rust | QEMU |
@@ -89,6 +90,7 @@ description: প্রতিটি কম্পোনেন্টের সৎ �
   exercised নয়; package rollback আংশিক; GPU/audio/camera ব্যাকএন্ড নেই।
 - **runtime/nillang:** পূর্ণ expression/control-flow/stdlib নেই।
 - **alap-framework:** type checker নন-নিষেধক; error handling/concurrency/capability সীমিত।
+- **NilBazaar:** অর্ডার ইন-মেমরি (রিস্টার্টে হারায়), পেমেন্ট সিমুলেটেড, বিক্রির পর স্টক কমে না, গ্রাহক অ্যাকাউন্ট নেই।
 - **nilos-emulator:** real hardware emulation নেই; MockVM।
 - **onuron_project:** স্টোর backend/real submission/payment নেই; অ্যাপ reference-level।
 
